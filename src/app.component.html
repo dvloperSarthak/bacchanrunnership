@@ -1,182 +1,172 @@
-<!-- Main Container -->
-<div class="relative w-full h-screen overflow-hidden bg-black select-none font-mono touch-none">
-  
-  <!-- Three.js Canvas -->
-  <canvas #gameCanvas class="block w-full h-full outline-none touch-none"></canvas>
+<div class="relative min-h-screen w-full overflow-hidden bg-black text-slate-100 font-mono">
+  <!-- Ambient background -->
+  <div class="pointer-events-none absolute inset-0">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#050608] via-[#0a0b12] to-black"></div>
+    <div class="absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-purple-500/10 blur-[140px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.06),_transparent_55%)]"></div>
+  </div>
 
-  <!-- HUD: Score & Coins (Visible when playing) -->
-  @if (gameState() === 'playing') {
-    <div class="absolute top-4 left-4 right-4 flex justify-between items-start pointer-events-none">
-      
-      <!-- Score & Coins -->
-      <div class="flex flex-col gap-2">
-        <div class="bg-black/50 backdrop-blur-sm border border-cyan-500/50 p-2 md:p-4 rounded-lg flex flex-col items-center min-w-[80px] md:min-w-[120px]">
-          <h2 class="text-cyan-400 text-[10px] md:text-xs uppercase tracking-widest mb-1">Score</h2>
-          <p class="text-xl md:text-3xl text-white font-bold">{{ score() }}</p>
+  <main class="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-16 px-6 pb-24 pt-16">
+    <!-- Hero -->
+    <section class="relative overflow-hidden rounded-3xl border border-white/10 bg-black/60 p-10 shadow-[0_0_60px_rgba(8,145,178,0.2)]">
+      <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(12,18,30,0.8),rgba(6,6,12,0.9))]"></div>
+      <div class="relative z-10 grid gap-8 md:grid-cols-[1.4fr_1fr]">
+        <div class="space-y-6">
+          <p class="text-xs uppercase tracking-[0.6em] text-cyan-300/70">Echoes of the Hollowed Realm</p>
+          <h1 class="text-4xl md:text-6xl font-black leading-tight text-white">
+            A dark, atmospheric Metroidvania of
+            <span class="text-cyan-300">deep exploration</span>,
+            <span class="text-purple-300">emotional myth</span>,
+            and <span class="text-amber-200">skill-bound combat</span>.
+          </h1>
+          <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+            Descend into a vast interconnected world where ancient ruins breathe, corrupted kingdoms whisper, and living
+            ecosystems remember. Traverse silent sanctums, drowning gardens, and celestial catacombs as you uncover a
+            forgotten civilization and the cost of its rebirth.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="rounded-full border border-cyan-400/40 bg-cyan-400/10 px-4 py-2 text-xs uppercase tracking-widest text-cyan-200">Non-linear world design</span>
+            <span class="rounded-full border border-purple-400/40 bg-purple-400/10 px-4 py-2 text-xs uppercase tracking-widest text-purple-200">Ability-gated progression</span>
+            <span class="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-2 text-xs uppercase tracking-widest text-amber-100">Pattern-based bosses</span>
+          </div>
         </div>
-        <div class="bg-black/50 backdrop-blur-sm border border-yellow-500/50 p-2 rounded-lg flex items-center justify-center gap-2">
-          <div class="w-3 h-3 md:w-4 md:h-4 rounded-full bg-yellow-400 border border-yellow-200"></div>
-          <p class="text-yellow-400 font-bold text-sm md:text-base">{{ sessionCoins() }}</p>
+        <div class="space-y-5 rounded-2xl border border-white/10 bg-black/50 p-6">
+          <h2 class="text-lg font-bold text-white">Core Pillars</h2>
+          <ul class="space-y-4 text-sm text-slate-200">
+            <li class="flex gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-cyan-400"></span>
+              Fluid, precision movement with momentum hops, wall-shear dashes, aerial parries, and tether grapples.
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-purple-400"></span>
+              Skill-based combat tuned for mastery, readable patterns, and multi-phase encounters with shifting arenas.
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1 h-2 w-2 rounded-full bg-amber-300"></span>
+              Emotional storytelling through symbolism, environmental memory, and NPCs with evolving, cryptic dialogue.
+            </li>
+          </ul>
         </div>
       </div>
-        
-      <!-- Bonus Popup -->
-      @if (showBonus()) {
-        <div class="absolute top-24 left-4 text-yellow-400 font-bold text-lg md:text-xl animate-bounce">
-          +10 Coins
+    </section>
+
+    <!-- World Design -->
+    <section class="grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
+      <div class="space-y-6 rounded-3xl border border-white/10 bg-black/60 p-8">
+        <h2 class="text-2xl font-bold text-white">The Interconnected World</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Every biome is a living chapter. Paths fold back on themselves, hidden passages collapse into deeper layers,
+          and forgotten transit systems awaken as the player’s abilities evolve. Environmental puzzles echo ancient
+          rituals, while secret routes reveal parallel histories.
+        </p>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <h3 class="text-sm font-semibold text-cyan-200">Biomes &amp; Echoes</h3>
+            <ul class="mt-3 space-y-2 text-xs text-slate-300">
+              <li>• Obsidian Catacombs — petrified guardians, resonance locks.</li>
+              <li>• Gilded Shroud — corrupted capital frozen in luminous ash.</li>
+              <li>• Verdant Expanse — sentient flora, shifting growth corridors.</li>
+              <li>• Tidal Sepulcher — drowned temples, pressure-based mechanisms.</li>
+              <li>• Astral Abyss — gravity-warped platforms, starlit ruins.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <h3 class="text-sm font-semibold text-purple-200">Hidden Pathways</h3>
+            <ul class="mt-3 space-y-2 text-xs text-slate-300">
+              <li>• Living ecosystem tunnels that open when the forest “breathes.”</li>
+              <li>• Remnant shrines that reveal new routes only after story choices.</li>
+              <li>• Celestial elevators powered by relic resonance frequencies.</li>
+              <li>• Secret arenas that reshape the map after boss defeats.</li>
+            </ul>
+          </div>
         </div>
-      }
-
-      <div class="text-right hidden sm:block">
-        <h3 class="text-cyan-400 text-xs uppercase tracking-widest">{{ missionName() }}</h3>
       </div>
-    </div>
-    
-    <!-- Checkpoint Notification -->
-    @if (showCheckpoint()) {
-      <div class="absolute top-1/4 left-0 right-0 flex justify-center pointer-events-none px-4">
-        <div class="bg-green-500/80 backdrop-blur-md px-6 py-2 md:px-12 md:py-4 transform -skew-x-12 border-y-4 border-white animate-pulse">
-          <h2 class="text-2xl md:text-4xl font-black text-white italic transform skew-x-12 tracking-widest drop-shadow-lg text-center">
-            CHECKPOINT REACHED
-          </h2>
-        </div>
-      </div>
-    }
-  }
-
-  <!-- Main Menu / Shop / Game Over Screen -->
-  @if (isMenuVisible()) {
-    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-      
-      <!-- Header with Total Coins -->
-      <div class="absolute top-4 right-4 flex items-center gap-2 bg-gray-900 border border-yellow-500/50 px-4 py-2 rounded-full z-20">
-         <div class="w-4 h-4 rounded-full bg-yellow-400 border border-yellow-200 animate-pulse"></div>
-         <span class="text-yellow-400 font-bold">{{ gameService.totalCoinsSignal() }} CR</span>
-      </div>
-
-      <div class="w-full h-full flex flex-col items-center justify-center space-y-6 md:space-y-8 overflow-y-auto max-h-screen py-8">
-        
-        <!-- Game Title (Hidden if shop is open on mobile to save space) -->
-        @if (!shopOpen()) {
-          <div class="space-y-2 text-center shrink-0">
-            <h1 class="text-4xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 tracking-tighter drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">
-              NEON VOID
-            </h1>
-            <p class="text-cyan-300/80 text-xs md:text-sm tracking-[0.3em] uppercase">Hyper-Speed Interceptor</p>
-          </div>
-
-           <!-- Mission Intel Panel -->
-          <div class="bg-gray-900/80 border border-cyan-500/30 rounded-xl p-4 md:p-6 relative overflow-hidden w-full max-w-md shrink-0">
-            <div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-cyan-500"></div>
-            <div class="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-cyan-500"></div>
-            
-            @if (loadingMission()) {
-              <div class="flex flex-col items-center justify-center h-16 md:h-24 space-y-3">
-                <div class="w-6 h-6 md:w-8 md:h-8 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
-                <p class="text-cyan-500 text-[10px] md:text-xs animate-pulse">DECRYPTING MISSION PARAMETERS...</p>
-              </div>
-            } @else {
-              <div class="space-y-2 md:space-y-4 text-center">
-                <div>
-                  <h3 class="text-[10px] md:text-xs text-gray-500 uppercase tracking-widest mb-1">Current Operation</h3>
-                  <p class="text-lg md:text-xl text-white font-bold">{{ missionName() }}</p>
-                </div>
-                <div>
-                  <h3 class="text-[10px] md:text-xs text-gray-500 uppercase tracking-widest mb-1">Objective</h3>
-                  <p class="text-cyan-400 text-xs md:text-sm leading-relaxed">{{ missionObjective() }}</p>
-                </div>
-              </div>
-            }
-          </div>
-        }
-
-        <!-- Game Over Stats -->
-        @if (gameState() === 'gameover' && !shopOpen()) {
-          <div class="text-center space-y-2 animate-bounce bg-red-900/20 p-4 rounded-xl border border-red-500/30 w-full max-w-md shrink-0">
-            <h2 class="text-red-500 font-bold text-xl md:text-2xl tracking-widest">MISSION FAILED</h2>
-            <div class="flex gap-4 md:gap-8 justify-center text-base md:text-lg">
-               <p class="text-white">Score: <span class="text-cyan-400">{{ score() }}</span></p>
-               <p class="text-white">Loot: <span class="text-yellow-400">+{{ sessionCoins() }} CR</span></p>
-            </div>
-          </div>
-        }
-
-        <!-- Shop / Hangar Section -->
-        @if (shopOpen()) {
-          <div class="w-full max-w-4xl bg-gray-900/95 border border-purple-500/30 rounded-xl p-4 md:p-6 relative animate-in zoom-in-95 duration-200 flex flex-col max-h-[70vh]">
-             <div class="flex justify-between items-center mb-4 shrink-0">
-                <h2 class="text-xl md:text-2xl text-purple-400 font-bold uppercase tracking-widest">Ship Hangar</h2>
-                <button (click)="toggleShop()" class="text-gray-400 hover:text-white p-2">✕ CLOSE</button>
-             </div>
-             
-             <div class="overflow-y-auto custom-scrollbar grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
-                @for (ship of gameService.availableShips; track ship.id) {
-                  <div class="relative p-4 rounded-lg border transition-all duration-300 flex flex-col gap-3 shrink-0"
-                       [class.border-cyan-500]="gameService.equippedShipSignal() === ship.id"
-                       [class.bg-cyan-900\/20]="gameService.equippedShipSignal() === ship.id"
-                       [class.border-gray-700]="gameService.equippedShipSignal() !== ship.id"
-                       [class.opacity-75]="!gameService.ownedShipsSignal().includes(ship.id) && gameService.totalCoinsSignal() < ship.cost">
-                      
-                      <!-- Ship Preview (Icon/Color) -->
-                      <div class="h-20 md:h-24 rounded flex items-center justify-center bg-black/50 border border-white/10 relative overflow-hidden">
-                          <div class="w-10 h-14 md:w-12 md:h-16 clip-path-polygon" [style.background-color]="ship.color"></div>
-                          <div class="absolute inset-0 opacity-20" [style.background-color]="ship.color"></div>
-                      </div>
-
-                      <div class="flex justify-between items-start">
-                        <h3 class="text-white font-bold text-sm md:text-base">{{ ship.name }}</h3>
-                        @if (gameService.equippedShipSignal() === ship.id) {
-                           <span class="text-[10px] bg-cyan-500 text-black font-bold px-2 py-1 rounded">EQUIPPED</span>
-                        }
-                      </div>
-                      
-                      <p class="text-gray-400 text-xs min-h-[2.5rem]">{{ ship.description }}</p>
-
-                      <button 
-                        (click)="buyOrEquip(ship.id)"
-                        class="w-full py-3 font-bold text-sm rounded transition-colors uppercase active:scale-95"
-                        [class.bg-green-600]="gameService.ownedShipsSignal().includes(ship.id) && gameService.equippedShipSignal() !== ship.id"
-                        [class.bg-yellow-600]="!gameService.ownedShipsSignal().includes(ship.id)"
-                        [class.opacity-50]="!gameService.ownedShipsSignal().includes(ship.id) && gameService.totalCoinsSignal() < ship.cost"
-                        [class.cursor-not-allowed]="!gameService.ownedShipsSignal().includes(ship.id) && gameService.totalCoinsSignal() < ship.cost"
-                        [class.bg-gray-700]="gameService.equippedShipSignal() === ship.id"
-                        [disabled]="gameService.equippedShipSignal() === ship.id || (!gameService.ownedShipsSignal().includes(ship.id) && gameService.totalCoinsSignal() < ship.cost)">
-                        
-                        @if (gameService.equippedShipSignal() === ship.id) {
-                           ACTIVE
-                        } @else if (gameService.ownedShipsSignal().includes(ship.id)) {
-                           EQUIP
-                        } @else {
-                           BUY {{ ship.cost }} CR
-                        }
-                      </button>
-                  </div>
-                }
-             </div>
-          </div>
-        }
-
-        <!-- Main Actions -->
-        @if (!shopOpen()) {
-          <div class="flex flex-col w-full max-w-md gap-4 shrink-0">
-            <button 
-              (click)="startGame()"
-              class="w-full py-4 md:py-5 bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-400 text-white font-bold text-xl tracking-widest uppercase transition-all duration-200 clip-path-polygon shadow-[0_0_20px_rgba(8,145,178,0.5)] active:scale-95">
-              @if (gameState() === 'start') { ENGAGE } @else { RETRY }
-            </button>
-            
-            <button 
-              (click)="toggleShop()"
-              class="w-full py-3 md:py-4 bg-purple-900/50 hover:bg-purple-800 border border-purple-500 text-purple-200 font-bold text-sm tracking-widest uppercase transition-all duration-200 active:scale-95">
-              OPEN HANGAR
-            </button>
-            
-            <p class="text-gray-500 text-[10px] text-center mt-2">
-              TAP LEFT/RIGHT TO STEER
+      <div class="space-y-6 rounded-3xl border border-white/10 bg-black/60 p-8">
+        <h2 class="text-2xl font-bold text-white">Atmosphere &amp; Presentation</h2>
+        <div class="space-y-4 text-sm text-slate-300">
+          <p>
+            Dynamic lighting sculpts silhouettes and reveals hidden glyphs, while volumetric fog carries ambient
+            soundscapes of distant bells, insects, and echoing ruins.
+          </p>
+          <p>
+            A cinematic camera responds to combat intensity, compressing space in boss fights and widening in
+            traversal to emphasize isolation. The UI is minimal — health, focus, and relics live as diegetic artifacts.
+          </p>
+          <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-4">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-400">Environmental Storytelling</p>
+            <p class="mt-2 text-sm text-slate-200">
+              Cracked murals, ritual sites, and spectral memories reveal the fall of the forgotten civilization — and
+              hint at who the protagonist once was.
             </p>
           </div>
-        }
+        </div>
       </div>
-    </div>
-  }
+    </section>
+
+    <!-- Gameplay Systems -->
+    <section class="grid gap-8 md:grid-cols-3">
+      <div class="rounded-3xl border border-white/10 bg-black/60 p-6">
+        <h3 class="text-lg font-bold text-white">Movement Mastery</h3>
+        <ul class="mt-4 space-y-2 text-sm text-slate-300">
+          <li>• Precision air-dash, wall-cling, and momentum vaulting.</li>
+          <li>• Ability-based traversal tied to relics: Echo Step, Umbra Glide, Void Grapple.</li>
+          <li>• Environmental puzzles requiring timing, parries, and platform manipulation.</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-black/60 p-6">
+        <h3 class="text-lg font-bold text-white">Combat Depth</h3>
+        <ul class="mt-4 space-y-2 text-sm text-slate-300">
+          <li>• Enemies with readable patterns, counter windows, and layered behaviors.</li>
+          <li>• Multi-phase bosses that evolve their arenas and add narrative stakes.</li>
+          <li>• Stagger, parry, and focus systems tuned for risk-reward mastery.</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-black/60 p-6">
+        <h3 class="text-lg font-bold text-white">Progression &amp; Builds</h3>
+        <ul class="mt-4 space-y-2 text-sm text-slate-300">
+          <li>• Deep skill tree unlocking traversal, combat styles, and narrative choices.</li>
+          <li>• Relic/Charm loadouts that alter abilities, summons, and world interactions.</li>
+          <li>• Persistent world states shaped by player actions and faction outcomes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Narrative & NPCs -->
+    <section class="grid gap-8 md:grid-cols-[1fr_1.2fr]">
+      <div class="rounded-3xl border border-white/10 bg-black/60 p-8">
+        <h2 class="text-2xl font-bold text-white">NPCs &amp; Symbolic Lore</h2>
+        <p class="mt-3 text-sm text-slate-300">
+          Wanderers, sentinels, and broken monarchs speak in cryptic fragments. Their stories evolve with your choices,
+          revealing divergent truths about the kingdom’s corruption and your own origin.
+        </p>
+        <div class="mt-6 space-y-4 text-xs text-slate-200">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="text-slate-400">“The roots still sing, but the song is wrong. Choose which echo survives.”</p>
+            <p class="mt-2 text-right text-cyan-200">— The Verdant Choir</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="text-slate-400">“The throne is empty because we made a bargain with silence.”</p>
+            <p class="mt-2 text-right text-purple-200">— The Shattered Regent</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-black/60 p-8">
+        <h2 class="text-2xl font-bold text-white">Mystery, Consequences, Endings</h2>
+        <ul class="mt-4 space-y-3 text-sm text-slate-300">
+          <li>• Hidden storylines unlocked by reclaiming relics and restoring lost memories.</li>
+          <li>• Branching quests that reshape biomes, enemy factions, and traversal routes.</li>
+          <li>• Multiple endings — from sacrificial restoration to the embrace of eternal dusk.</li>
+          <li>• Replayable secrets that reveal new lore on subsequent journeys.</li>
+        </ul>
+        <div class="mt-6 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-4">
+          <p class="text-xs uppercase tracking-[0.3em] text-amber-200">Emotional Throughline</p>
+          <p class="mt-2 text-sm text-amber-100">
+            The player’s path mirrors the world’s decay — healing requires confronting the origin of the corruption
+            and deciding what must be left behind.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
